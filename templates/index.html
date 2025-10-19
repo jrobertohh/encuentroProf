@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChatGPT Web</title>
+</head>
+<body>
+
+<form action="/ask" method="post" id="questionForm">
+    <textarea name="question" placeholder="Introduce tu pregunta..."></textarea>
+    <input type="submit" value="Preguntar">
+</form>
+
+<div id="response" style="border: 1px solid black; padding: 10px; margin-top: 10px;"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $('#questionForm').submit(function(event){
+        event.preventDefault();
+        $.post("/ask", $(this).serialize(), function(data){
+            $('#response').text(data.response);
+        }).fail(function() {
+            $('#response').text("Hubo un error al procesar la solicitud.");
+        });
+    });
+</script>
+
+</body>
+</html>
